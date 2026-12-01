@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Барбершоп «Бритва» — демо-сайт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f0; --surface:#ffffff; --ink:#15213b; --muted:#5b6478;
+  --red:#c8372d; --blue:#1f3a93; --line:#dcdad0; --on-accent:#ffffff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1526;--surface:#18203a;--ink:#f1efe8;--muted:#a3abc0;--line:#2b3556;--red:#e0584d;--blue:#6d8cff}
+}
+:root[data-theme="dark"]{--bg:#0f1526;--surface:#18203a;--ink:#f1efe8;--muted:#a3abc0;--line:#2b3556;--red:#e0584d;--blue:#6d8cff}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.pole{height:14px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,var(--bg) 14px 28px,var(--blue) 28px 42px,var(--bg) 42px 56px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:Oswald,sans-serif;font-weight:700;font-size:22px;text-decoration:none}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+nav a:hover{color:var(--ink)}
+.hero{padding:48px 0 64px}
+.hero h1{font-size:clamp(44px,12vw,96px);max-width:11em}
+.hero p{max-width:30em;color:var(--muted);font-size:19px;margin:20px 0 28px}
+.btn{display:inline-block;padding:15px 26px;background:var(--red);color:var(--on-accent);font-weight:600;text-decoration:none;border-radius:4px;margin:0 10px 10px 0}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:13px 24px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(30px,6vw,44px);margin-bottom:28px}
+.price{list-style:none;margin:0;padding:0}
+.price li{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.price b{font-weight:600}
+.price small{color:var(--muted);display:block;font-weight:400}
+.price .dots{flex:1}
+.price .sum{font-family:Oswald,sans-serif;font-size:22px;font-weight:500;white-space:nowrap}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.box{background:var(--surface);border:1px solid var(--line);padding:22px;border-radius:4px}
+.box h3{font-size:22px;margin-bottom:8px}
+.box p{margin:0;color:var(--muted)}
+.contact{display:grid;gap:12px;font-size:19px}
+.contact span{color:var(--muted);font-size:15px;display:block}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:no-preference){.pole{background-size:200% 100%;animation:slide 12s linear infinite}@keyframes slide{to{background-position:112px 0}}}
+@media (max-width:560px){nav a:not(.book){display:none}}
+.bk{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px}
+.bk h3{font-size:20px;margin:22px 0 10px}.bk h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px Manrope,sans-serif;padding:10px 14px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.bk input{font:inherit;padding:12px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%;max-width:340px;display:block;margin-bottom:10px}
+.sum-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+.sum-row b{font:700 26px Oswald,sans-serif}
+#msg{margin-top:14px;font-weight:600}
+#pay:disabled{opacity:.45;cursor:not-allowed}
+#pay{border:0;font:600 17px Manrope,sans-serif;cursor:pointer}
+[hidden]{display:none!important}
+#checkout{padding:36px 0 56px}
+#checkout h2{font-size:clamp(30px,6vw,44px);margin:14px 0 22px}
+.back{color:var(--muted);font-weight:600;text-decoration:none}
+.order{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px;max-width:520px}
+.order div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.order span{color:var(--muted)}
+.total{font:700 40px Oswald,sans-serif;margin:22px 0 8px}
+.methods{display:grid;gap:10px;max-width:520px}
+.methods .btn{margin:0;border:0;font:600 17px Manrope,sans-serif;cursor:pointer;text-align:center;width:100%}
+.methods .btn.alt{border:2px solid var(--ink)}
+#done{margin-top:18px;font-weight:600;max-width:520px}
+</style>
+</head>
+<body>
+<!-- ЗАМЕНИТЕ: название, телефон, адрес, цены, часы работы -->
+<div class="pole" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top">Бритва</a>
+  <nav><a href="#prices">Цены</a><a href="#about">О нас</a><a href="#contacts">Контакты</a><a class="book" href="#booking">Записаться</a></nav>
+</header>
+
+<div id="checkout" hidden>
+  <a class="back" href="#booking">← Изменить запись</a>
+  <h2>Оплата записи</h2>
+  <div class="order" id="ord"></div>
+  <div class="total" id="tot"></div>
+  <p style="color:var(--muted);margin:0 0 16px">Выберите способ оплаты</p>
+  <div class="methods">
+    <button class="btn" data-m="СБП">Оплатить через СБП</button>
+    <button class="btn" data-m="картой">Оплатить картой</button>
+    <button class="btn alt" data-m="на месте">Заплачу на месте</button>
+  </div>
+  <div id="done" role="status"></div>
+</div>
+
+<main id="top">
+<div class="hero">
+  <h1>Стрижка, после которой хочется зайти снова</h1>
+  <p>Мужской барбершоп в центре города. Запись на удобное время, без очередей и сюрпризов в чеке.</p>
+  <a class="btn" href="#booking">Записаться онлайн</a>
+  <a class="btn alt" href="#prices">Смотреть цены</a>
+</div>
+
+<section id="prices">
+  <h2>Услуги и цены</h2>
+  <ul class="price">
+    <li><span><b>Мужская стрижка</b><small>Мытьё головы и укладка включены</small></span><span class="dots"></span><span class="sum">1 500 ₽</span></li>
+    <li><span><b>Стрижка бороды</b><small>Контур, горячее полотенце</small></span><span class="dots"></span><span class="sum">1 000 ₽</span></li>
+    <li><span><b>Стрижка и борода</b><small>Комплекс со скидкой</small></span><span class="dots"></span><span class="sum">2 200 ₽</span></li>
+    <li><span><b>Королевское бритьё</b><small>Опасная бритва, 40 минут</small></span><span class="dots"></span><span class="sum">1 800 ₽</span></li>
+    <li><span><b>Детская стрижка</b><small>До 12 лет</small></span><span class="dots"></span><span class="sum">1 000 ₽</span></li>
+  </ul>
+</section>
+
+<section id="about">
+  <h2>Почему к нам возвращаются</h2>
+  <div class="grid">
+    <div class="box"><h3>Запись без ожидания</h3><p>Приходите к назначенному времени: мастер уже готов.</p></div>
+    <div class="box"><h3>Мастера с опытом</h3><p>Каждый работает больше пяти лет и знает, как подобрать форму под ваше лицо.</p></div>
+    <div class="box"><h3>Чистота</h3><p>Инструменты дезинфицируются перед каждым клиентом.</p></div>
+  </div>
+</section>
+
+<section id="booking">
+  <h2>Онлайн-запись</h2>
+  <div class="bk">
+    <h3>Услуга</h3><div class="chips" id="svc"></div>
+    <h3>Мастер</h3><div class="chips" id="mst"></div>
+    <h3>Дата</h3><div class="chips" id="day"></div>
+    <h3>Время</h3><div class="chips" id="tm"></div>
+    <h3>Ваши данные</h3>
+    <input id="nm" placeholder="Имя" autocomplete="name">
+    <input id="ph" placeholder="Телефон" type="tel" autocomplete="tel">
+    <div class="sum-row"><div id="sum">Выберите услугу, дату и время</div><button class="btn" id="pay" disabled>Оплатить</button></div>
+    <div id="msg" role="status"></div>
+  </div>
+</section>
+
+<section id="contacts">
+  <h2>Как нас найти</h2>
+  <div class="contact">
+    <div><span>Адрес</span>ул. Примерная, 12 (замените на реальный)</div>
+    <div><span>Часы работы</span>Ежедневно с 10:00 до 21:00</div>
+    <div><span>Телефон</span><a href="tel:+70000000000">+7 (000) 000-00-00</a></div>
+  </div>
+  <p style="margin-top:28px"><a class="btn" href="tel:+70000000000">Позвонить и записаться</a></p>
+</section>
+</main>
+
+<footer>© Барбершоп «Бритва». Это демонстрационный вариант сайта: тексты и цены можно изменить.</footer>
+</div>
+<script>
+// ЗАМЕНИТЕ: услуги, мастера и ссылку на оплату клиента (СБП/ЮKassa/банк)
+var PAY_URL = "";
+var SERVICES = [["Мужская стрижка",1500],["Стрижка бороды",1000],["Стрижка и борода",2200],["Королевское бритьё",1800]];
+var MASTERS = ["Артём","Игорь","Любой свободный"];
+var TIMES = ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00"];
+var S = {svc:null, mst:0, day:0, tm:null}, taken = {};
+var days = [], DN = ["вс","пн","вт","ср","чт","пт","сб"];
+for (var i = 0; i < 7; i++) { var d = new Date(); d.setDate(d.getDate() + i); days.push(d); }
+function key(t){ return days[S.day].toDateString() + "|" + S.mst + "|" + t; }
+function busy(t){
+  if (taken[key(t)]) return true;
+  var s = key(t), h = 0;
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 97;
+  return h % 3 === 0;
+}
+function chips(id, items, sel, pick, off){
+  var el = document.getElementById(id); el.innerHTML = "";
+  items.forEach(function(txt, i){
+    var b = document.createElement("button");
+    b.className = "chip"; b.textContent = txt; b.type = "button";
+    b.setAttribute("aria-pressed", sel === i ? "true" : "false");
+    if (off && off(i)) b.disabled = true;
+    b.onclick = function(){ pick(i); };
+    el.appendChild(b);
+  });
+}
+function render(){
+  chips("svc", SERVICES.map(function(x){ return x[0] + " · " + x[1] + " ₽"; }), S.svc, function(i){ S.svc = i; render(); });
+  chips("mst", MASTERS, S.mst, function(i){ S.mst = i; S.tm = null; render(); });
+  chips("day", days.map(function(d, i){ return (i === 0 ? "сегодня" : DN[d.getDay()] + " " + d.getDate() + "." + ("0" + (d.getMonth() + 1)).slice(-2)); }), S.day, function(i){ S.day = i; S.tm = null; render(); });
+  chips("tm", TIMES, S.tm, function(i){ S.tm = i; render(); }, function(i){ return busy(TIMES[i]); });
+  var ok = S.svc !== null && S.tm !== null;
+  document.getElementById("sum").innerHTML = ok ? "К оплате: <b>" + SERVICES[S.svc][1] + " ₽</b>" : "Выберите услугу, дату и время";
+  document.getElementById("pay").disabled = !ok;
+}
+document.getElementById("pay").onclick = function(){
+  var nm = document.getElementById("nm").value.trim(), ph = document.getElementById("ph").value.trim(), m = document.getElementById("msg");
+  if (!nm || ph.replace(/\D/g, "").length < 10) { m.textContent = "Введите имя и телефон полностью."; return; }
+  m.textContent = ""; openCheckout(nm, ph); return;
+  taken[key(TIMES[S.tm])] = true;
+  m.textContent = "Демо: запись на " + TIMES[S.tm] + " (" + MASTERS[S.mst] + ") создана. В рабочей версии здесь откроется страница оплаты.";
+  S.tm = null; render();
+};
+var order = null;
+function openCheckout(nm, ph){
+  var d = days[S.day];
+  order = {k: key(TIMES[S.tm]), rows: [["Услуга", SERVICES[S.svc][0]], ["Мастер", MASTERS[S.mst]], ["Дата", DN[d.getDay()] + " " + d.getDate() + "." + ("0" + (d.getMonth() + 1)).slice(-2)], ["Время", TIMES[S.tm]], ["Клиент", nm], ["Телефон", ph]], sum: SERVICES[S.svc][1]};
+  var o = document.getElementById("ord"); o.innerHTML = "";
+  order.rows.forEach(function(r){
+    var row = document.createElement("div"), a = document.createElement("span"), b = document.createElement("b");
+    a.textContent = r[0]; b.textContent = r[1]; row.appendChild(a); row.appendChild(b); o.appendChild(row);
+  });
+  document.getElementById("tot").textContent = "К оплате: " + order.sum + " ₽";
+  document.getElementById("done").textContent = "";
+  location.hash = "checkout";
+}
+function route(){
+  var on = location.hash === "#checkout" && order;
+  document.getElementById("checkout").hidden = !on;
+  document.getElementById("top").hidden = !!on;
+  if (on) { window.scrollTo(0, 0); return; }
+  if (location.hash === "#checkout") { location.hash = "booking"; return; }
+  var t = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (t) t.scrollIntoView();
+}
+window.addEventListener("hashchange", route);
+document.querySelectorAll(".methods .btn").forEach(function(b){
+  b.onclick = function(){
+    var dn = document.getElementById("done");
+    if (PAY_URL && b.dataset.m !== "на месте") { window.open(PAY_URL, "_blank"); return; }
+    taken[order.k] = true;
+    dn.textContent = b.dataset.m === "на месте" ? "Запись подтверждена: оплатите визит в барбершопе. Ждём вас!" : "Демо: здесь откроется страница оплаты (" + b.dataset.m + ") на сумму " + order.sum + " ₽. Реальный платёж подключается после договора с банком.";
+  };
+});
+render();
+</script>
+</body>
+</html>
